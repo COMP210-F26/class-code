@@ -1,6 +1,9 @@
 package edu.unc.comp210.collections;
 
-public class MyLinkedList<E> implements MyList<E> {
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+public class MyLinkedList<E> implements MyList<E>, Iterable<E> {
     private Node<E> headNode = null;
     private int size = 0;
 
@@ -119,4 +122,45 @@ public class MyLinkedList<E> implements MyList<E> {
         result += "]";
         return result;
     }
+
+    @Override
+    public Iterator<E> iterator() {
+        return new MyLinkedListIterator();
+    }
+
+    private class MyLinkedListIterator implements Iterator<E>{
+        private Node<E> toReturn = headNode;
+
+        @Override
+        public boolean hasNext() {
+            return (toReturn != null);
+        }
+
+        @Override
+        public E next() {
+            //Look for a new element
+            if(hasNext()){
+                E retval = toReturn.getValue(); //Grab return value
+                toReturn = toReturn.getNext(); //Increment index
+                return retval; //Return value
+
+            } else {
+                throw new NoSuchElementException();
+            }
+
+        }
+
+    }
+
+    public static void main(String[] args){
+        MyLinkedList<String> example = new MyLinkedList<>();
+        example.add("one");
+        example.add("two");
+
+        for(String s : example){
+            System.out.println(s);
+        }
+    }
+
+
 }
